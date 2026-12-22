@@ -21,7 +21,16 @@ from django.conf.urls.static import static
 from myapp import views
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("all",views.all_food),
+    path("all_food",views.all_food),
+    path("all_category",views.all_category),
+    path("single_food/<int:id>/",views.single_food),
+    path("single_category/<int:id>/",views.single_category),
+    path("add_food",views.add_food),
+    path("add_category",views.add_category),
+    path("update_food/<int:id>/",views.update_food),
+    path("update_category<int:id>/",views.update_category),
+    path("delete_food/<int:id>/",views.delete_food),
+    path("delete_category<int:id>/",views.delete_category),
 ]
 if settings.DEBUG:
     urlpatterns += static(
