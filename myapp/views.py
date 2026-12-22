@@ -56,3 +56,10 @@ def all_category(req):
     category_json_data=category_data_obj.data
     return Response(category_json_data)
 
+@api_view(["GET"])
+def single_category(req,id):
+    category_data=Category.objects.get(category_id=id)
+    category_data_obj=CategorySerializers(category_data,many=False)
+    category_json_data=category_data_obj.data
+    return Response(category_json_data)
+
