@@ -12,12 +12,14 @@ def all_food(req):
     food_serializer_obj=FoodSerializers(food_data,many=True)
     food_json_data=food_serializer_obj.data
     return Response(food_json_data)
+
 @api_view(["GET"])
 def single_food(req,id):
     food_data=Food.objects.get(food_id=id)
     food_serializer_obj=FoodSerializers(food_data,many=False)
     food_json_data=food_serializer_obj.data
     return Response(food_json_data)
+
 @api_view(["POST"])
 def add_food(req):
     print(req.data)
@@ -26,5 +28,16 @@ def add_food(req):
     if food_data_obj.is_valid():
         food_data_obj.save()
         return Response("Food added successfully")
+    return Response(food_data_obj.errors)
+
+@api_view(["PUT"])
+def update_food(req,id):
+    print(req.data)
+    food_data=Food.objects.get(food_id=id)
+    food_data_obj=FoodSerializers(data=req.data,instance=food_data,partial=True)
+    print(food_data_obj.is_valid())
+    if food_data_obj.is_valid():
+        food_data_obj.save()
+        return Response("Food updated successfully")
     return Response(food_data_obj.errors)
 
