@@ -70,7 +70,7 @@ def add_category(req):
     print(category_data.is_valid())
     if category_data.is_valid():
         category_data.save()
-        return Response(category_data)
+        return Response("category added successfully")
     return Response(category_data.errors)
 
 @api_view(["PUT"])
@@ -81,6 +81,12 @@ def update_category(req,id):
     print(category_data_obj.is_valid())
     if category_data_obj.is_valid():
         category_data_obj.save()
-        return Response(category_data_obj)
+        
+        return Response("category updated successfully")
     return Response(category_data_obj.errors)
 
+@api_view(["DELETE"])
+def delete_category(req,id):
+    category_data=Category.objects.get(category_id=id)
+    category_data.delete()
+    return Response("DELETED success fully")
