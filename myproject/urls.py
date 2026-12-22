@@ -21,7 +21,7 @@ from django.conf.urls.static import static
 from myapp import views
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("all_food",views.all_food),
+    path("all_food/",views.all_food),
     path("all_category",views.all_category),
     path("single_food/<int:id>/",views.single_food),
     path("single_category/<int:id>/",views.single_category),
