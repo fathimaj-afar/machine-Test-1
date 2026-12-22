@@ -41,3 +41,10 @@ def update_food(req,id):
         return Response("Food updated successfully")
     return Response(food_data_obj.errors)
 
+@api_view(["DELETE"])
+def delete_food(req,id):
+    food_data=Food.objects.get(food_id=id)
+    food_data.delete()
+    return Response("Food deleted successffully")
+
+
