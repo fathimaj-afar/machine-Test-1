@@ -73,3 +73,14 @@ def add_category(req):
         return Response(category_data)
     return Response(category_data.errors)
 
+@api_view(["PUT"])
+def update_category(req,id):
+    print(req.data)
+    category_data=Category.objects.get(category_id=id)
+    category_data_obj=CategorySerializers(data=req.data,instance=category_data,partial=True)
+    print(category_data_obj.is_valid())
+    if category_data_obj.is_valid():
+        category_data_obj.save()
+        return Response(category_data_obj)
+    return Response(category_data_obj.errors)
+
