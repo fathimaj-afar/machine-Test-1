@@ -47,4 +47,12 @@ def delete_food(req,id):
     food_data.delete()
     return Response("Food deleted successffully")
 
+#CATEGORY CRUD OPERATIONS
+
+@api_view(["GET"])
+def all_category(req):
+    category_data=Category.objects.all()
+    category_data_obj=CategorySerializers(category_data,many=True)
+    category_json_data=category_data_obj.data
+    return Response(category_json_data)
 
