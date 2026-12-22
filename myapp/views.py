@@ -63,3 +63,13 @@ def single_category(req,id):
     category_json_data=category_data_obj.data
     return Response(category_json_data)
 
+@api_view(["POST"])
+def add_category(req):
+    print(req.data)
+    category_data=CategorySerializers(data=req.data)
+    print(category_data.is_valid())
+    if category_data.is_valid():
+        category_data.save()
+        return Response(category_data)
+    return Response(category_data.errors)
+
