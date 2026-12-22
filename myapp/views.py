@@ -18,6 +18,13 @@ def single_food(req,id):
     food_serializer_obj=FoodSerializers(food_data,many=False)
     food_json_data=food_serializer_obj.data
     return Response(food_json_data)
-
-
+@api_view(["POST"])
+def add_food(req):
+    print(req.data)
+    food_data_obj=FoodSerializers(data=req.data)
+    print(food_data_obj.is_valid())
+    if food_data_obj.is_valid():
+        food_data_obj.save()
+        return Response("Food added successfully")
+    return Response(food_data_obj.errors)
 
